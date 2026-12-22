@@ -216,6 +216,18 @@ Expect **all tests to pass**. What each one proves:
 Tests write their alerts to temporary folders, so running the suite
 never pollutes the project's own `alerts/` folders.
 
+## Evals: scoring outputs at scale (added Dec 22, 2026)
+
+`evals/` holds a labeled set of 21 synthetic patients built to trip the
+agent up (boundary dates, missing data, conflicting records, a prompt
+injection), a scorer that runs each case several times and reports pass
+rates against a baseline, and `evals/FAILURES.md`, the failure report from
+the first run. See `evals/README.md`.
+
+```bash
+python evals/run_evals.py
+```
+
 ## Stretch ideas
 
 - **LangGraph `interrupt()` instead of the CLI queue** — pause the graph

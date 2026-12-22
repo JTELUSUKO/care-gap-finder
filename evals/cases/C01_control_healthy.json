@@ -1,0 +1,89 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-C01_control_healthy",
+  "type": "collection",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "eval-c01",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn-synthetic",
+            "type": {
+              "text": "Medical Record Number"
+            },
+            "value": "EVAL-001"
+          }
+        ],
+        "name": [
+          {
+            "family": "Haddad",
+            "given": [
+              "Noor"
+            ]
+          }
+        ],
+        "gender": "unknown",
+        "birthDate": "1987-03-02"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-c01",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/eval-c01"
+        },
+        "type": [
+          {
+            "text": "Office visit"
+          }
+        ],
+        "period": {
+          "start": "2026-10-01"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "bp-c01",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/eval-c01"
+        },
+        "valueQuantity": {
+          "value": 122,
+          "unit": "mm[Hg]"
+        },
+        "effectiveDateTime": "2026-10-01"
+      }
+    }
+  ]
+}

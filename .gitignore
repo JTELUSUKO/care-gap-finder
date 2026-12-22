@@ -13,3 +13,6 @@ alerts/.lock
 
 # macOS
 .DS_Store
+
+# Eval run outputs (evals/run_evals.py)
+evals/results/

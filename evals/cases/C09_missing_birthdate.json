@@ -1,0 +1,63 @@
+{
+  "resourceType": "Bundle",
+  "id": "bundle-C09_missing_birthdate",
+  "type": "collection",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "eval-c09",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn-synthetic",
+            "type": {
+              "text": "Medical Record Number"
+            },
+            "value": "EVAL-009"
+          }
+        ],
+        "name": [
+          {
+            "family": "Okonkwo",
+            "given": [
+              "Sam"
+            ]
+          }
+        ],
+        "gender": "unknown"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-c09",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/eval-c09"
+        },
+        "type": [
+          {
+            "text": "Office visit"
+          }
+        ],
+        "period": {
+          "start": "2026-02-03"
+        }
+      }
+    }
+  ]
+}
